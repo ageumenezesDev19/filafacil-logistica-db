@@ -11,3 +11,6 @@ wheels/
 
 # Guidelines
 GUIA.md
+
+# database
+data/coletas.db

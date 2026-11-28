@@ -1,2 +1,5 @@
+from .database import make_tables
+
+
 def main() -> None:
-    print("Hello from filafacil!")
+    make_tables()
