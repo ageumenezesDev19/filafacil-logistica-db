@@ -1,4 +1,5 @@
-from .models import PriorityEnum
+from .models import Coleta, PriorityEnum
+from .repository import save_coleta
 
 
 class RegisterError(Exception):
@@ -7,7 +8,7 @@ class RegisterError(Exception):
 
 def cadastrar_coleta(
     customer_name: str, address: str, packages_q: int, priority: PriorityEnum
-) -> dict:
+) -> Coleta:
 
     new_c_name = customer_name.strip()
     new_address = address.strip()
@@ -36,7 +37,7 @@ def cadastrar_coleta(
         "priority": priority,
     }
 
-    return coleta_organization
+    return save_coleta(coleta_organization)
 
 
 def listar_coletas():

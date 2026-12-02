@@ -15,4 +15,4 @@ def make_tables():
     Base.metadata.create_all(bind=engine)
 
 
-SessionLocal = sessionmaker(engine)
+SessionLocal = sessionmaker(engine, expire_on_commit=False)

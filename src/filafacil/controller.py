@@ -45,12 +45,14 @@ def execute_menu():
                             print("Opção inválida. Definindo prioridade como 'normal'.")
                             register_priority = PriorityEnum.NORMAL
 
-                    cadastrar_coleta(
+                    cadastro = cadastrar_coleta(
                         register_name,
                         register_address,
                         register_packages_quantity,
                         register_priority,
                     )
+
+                    print(f"Coleta cadastrada com sucesso! ID: {cadastro.id}")
 
                 except ValueError:
                     print("Oops!  Valor Invalido dos Pacotes. Tente novamente...")
