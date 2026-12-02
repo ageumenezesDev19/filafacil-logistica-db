@@ -1,34 +1,42 @@
+from .models import PriorityEnum
+
+
+class RegisterError(Exception):
+    pass
+
+
 def cadastrar_coleta(
-    costumer_name=str, address=str, packages_q=int, priority=str
+    customer_name: str, address: str, packages_q: int, priority: PriorityEnum
 ) -> dict:
 
-    try:
-        name_length = len(costumer_name) <= 50
-        address_length = len(address) <= 100
+    new_c_name = customer_name.strip()
+    new_address = address.strip()
 
-        if isinstance(costumer_name, (int, float, list, tuple)):
-            raise TypeError(f"Only strings are accepted: {costumer_name}")
+    if len(new_c_name) > 50:
+        raise RegisterError(
+            "Client name must have lesser then or equal to 50 characters"
+        )
 
-        if isinstance(address, (int, float, list, tuple)):
-            raise TypeError(f"Only strings are accepted: {address}")
+    if len(new_address) > 100:
+        raise RegisterError("Address must have lesser then or equal to 100 characters")
 
-        if isinstance(packages_q, (str, float, list, tuple)):
-            raise TypeError(f"Only integers are accepted: {packages_q}")
+    if not new_c_name:
+        raise RegisterError("Customer name cannot be empty")
 
-        if isinstance(priority, (int, float, list, tuple)):
-            raise TypeError(f"Only strings are accepted: {priority}")
+    if not new_address:
+        raise RegisterError("Address cannot be empty")
 
-        coleta_organization = {
-            costumer_name: name_length.strip().casefold(),
-            address: address_length.strip().casefold(),
-            packages_q: packages_q.strip(),
-            priority: priority,
-        }
+    if packages_q <= 0:
+        raise RegisterError("Packages quantity cannot be lesser or equal to zero")
 
-        return coleta_organization
+    coleta_organization = {
+        "customer_name": new_c_name,
+        "address": new_address,
+        "packages": packages_q,
+        "priority": priority,
+    }
 
-    except Exception() as err_msg:
-        print(f"Error: {err_msg}")
+    return coleta_organization
 
 
 def listar_coletas():

@@ -1,5 +1,6 @@
 from .models import PriorityEnum, StatusEnum
 from .service import (
+    RegisterError,
     atualizar_status,
     cadastrar_coleta,
     filtrar_coleta,
@@ -53,6 +54,8 @@ def execute_menu():
 
                 except ValueError:
                     print("Oops!  Valor Invalido dos Pacotes. Tente novamente...")
+                except RegisterError as err:
+                    print(f"Oops! {err}")
 
             case "2":
                 # 2. Listar coletas
