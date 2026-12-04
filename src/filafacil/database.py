@@ -5,7 +5,8 @@ from sqlalchemy.orm import sessionmaker
 
 from .models import Base
 
-engine = create_engine("sqlite:///data/coletas.db", echo=True)
+engine = create_engine("sqlite:///data/coletas.db")
+# To see the logs:, echo=True
 
 
 def make_tables():
