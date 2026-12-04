@@ -63,3 +63,13 @@ def update_coleta_status(coleta_id: int, new_status: str) -> Coleta | None:
             coleta.status = new_status
             session.commit()
     return coleta
+
+
+def remove_coleta(coleta_id: int) -> bool:
+    with SessionLocal() as session:
+        coleta = session.get(Coleta, coleta_id)
+        if coleta:
+            session.delete(coleta)
+            session.commit()
+            return True
+    return False

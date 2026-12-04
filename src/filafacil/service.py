@@ -5,6 +5,7 @@ from .repository import (
     get_coleta_by_priority,
     get_coleta_by_status,
     get_coletas,
+    remove_coleta,
     save_coleta,
     update_coleta_status,
 )
@@ -89,5 +90,5 @@ def atualizar_status(coleta_id: int, new_status: str):
     return update_coleta_status(coleta_id, new_status)
 
 
-def remover_coleta():
-    print("Função remover_coleta() em breve")
+def remover_coleta(coleta_id: int):
+    return remove_coleta(coleta_id)

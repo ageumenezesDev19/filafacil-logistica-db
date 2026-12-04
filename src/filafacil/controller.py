@@ -204,11 +204,34 @@ def execute_menu():
             case "5":
                 # 5. Remover coleta
                 try:
-                    remove_coleta = int(input("Digite o Id da Coleta:  "))
+                    coleta_to_remove = int(input("Digite o Id da Coleta:  "))
 
-                    remover_coleta(remove_coleta)
+                    show_coleta = get_coleta_by_id(coleta_to_remove)
+                    confirmation = (
+                        input(
+                            f"Coleta de {show_coleta.customer_name}, id: {show_coleta.id} será removida. Deseja continuar? (s/n):  "
+                        )
+                        .strip()
+                        .lower()
+                    )
+
+                    match confirmation:
+                        case "s":
+                            remover_coleta(coleta_to_remove)
+                            print(
+                                f"Coleta de {show_coleta.customer_name}, id: {show_coleta.id} removida com sucesso!"
+                            )
+                        case "n":
+                            print("Remoção cancelada.")
+                            continue
+                        case _:
+                            print("Opção inválida. Remoção cancelada.")
+                            continue
+
                 except ValueError:
                     print("Oops!  Valor Invalido. Tente novamente...")
+                except WrongIdError as err:
+                    print(f"Oops! {err}")
 
             case "0":
                 print("Saindo do programa...")
