@@ -1,7 +1,7 @@
 [project]
 name = "filafacil"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Aplicação de linha de comando para registrar e acompanhar coletas logísticas. O projeto substitui o armazenamento em JSON por um banco de dados relacional, acessado com o ORM SQLAlchemy, para tornar a persistência e as consultas mais estruturadas."
 readme = "README.md"
 authors = [
     { name = "ageu_dev19", email = "ageumenezes423@gmail.com" }
