@@ -1,8 +1,18 @@
 from .models import Coleta, PriorityEnum
-from .repository import save_coleta
+from .repository import (
+    get_coleta_by_name,
+    get_coleta_by_priority,
+    get_coleta_by_status,
+    get_coletas,
+    save_coleta,
+)
 
 
 class RegisterError(Exception):
+    pass
+
+
+class FilterValueError(Exception):
     pass
 
 
@@ -41,11 +51,25 @@ def cadastrar_coleta(
 
 
 def listar_coletas():
-    print("Função listar_coleta() em breve")
+    return get_coletas()
 
 
-def filtrar_coleta():
-    print("Função filtrar_coleta() em breve")
+def filtrar_coleta(filter_type: str, filter_value: str):
+    if filter_value.strip() == "":
+        raise FilterValueError("Filter value cannot be empty")
+
+    if filter_type == "name":
+        customer_name = filter_value.strip()
+        return get_coleta_by_name(customer_name)
+
+    elif filter_type == "priority":
+        return get_coleta_by_priority(filter_value)
+
+    elif filter_type == "status":
+        return get_coleta_by_status(filter_value)
+
+    else:
+        raise ValueError("Invalid filter type")
 
 
 def atualizar_status():

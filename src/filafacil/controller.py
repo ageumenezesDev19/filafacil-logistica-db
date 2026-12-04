@@ -1,5 +1,6 @@
 from .models import PriorityEnum, StatusEnum
 from .service import (
+    FilterValueError,
     RegisterError,
     atualizar_status,
     cadastrar_coleta,
@@ -61,7 +62,17 @@ def execute_menu():
 
             case "2":
                 # 2. Listar coletas
-                listar_coletas()
+                list_coletas_result = listar_coletas()
+                if not list_coletas_result:
+                    print("Nenhuma coleta cadastrada.")
+                else:
+                    print("Coletas cadastradas:")
+                    for coleta in list_coletas_result:
+                        print(
+                            f"ID: {coleta.id}, Cliente: {coleta.customer_name}, Endereço: {coleta.address}, "
+                            f"Pacotes: {coleta.packages}, Prioridade: {coleta.priority.value}, "
+                            f"Status: {coleta.status.value}"
+                        )
 
             case "3":
                 # 3. Filtrar coletas
@@ -86,7 +97,18 @@ def execute_menu():
                                 case _:
                                     print("Opção inválida")
                                     continue
-                            filtrar_coleta("status", the_status)
+                            filtered_coletas = filtrar_coleta("status", the_status)
+                            if not filtered_coletas:
+                                print(
+                                    "Nenhuma coleta encontrada para o status informado."
+                                )
+                            else:
+                                for coleta in filtered_coletas:
+                                    print(
+                                        f"ID: {coleta.id}, Cliente: {coleta.customer_name}, Endereço: {coleta.address}, "
+                                        f"Pacotes: {coleta.packages}, Prioridade: {coleta.priority.value}, "
+                                        f"Status: {coleta.status.value}"
+                                    )
                         case "2":
                             input_priority = input(
                                 "Digite a Prioridade (1. baixa, 2. normal, 3. alta):  "
@@ -108,14 +130,40 @@ def execute_menu():
                                     print("Opção inválida.")
                                     continue
 
-                            filtrar_coleta("priority", register_priority)
+                            filtered_coletas = filtrar_coleta(
+                                "priority", register_priority
+                            )
+                            if not filtered_coletas:
+                                print(
+                                    "Nenhuma coleta encontrada para a prioridade informada."
+                                )
+                            else:
+                                for coleta in filtered_coletas:
+                                    print(
+                                        f"ID: {coleta.id}, Cliente: {coleta.customer_name}, Endereço: {coleta.address}, "
+                                        f"Pacotes: {coleta.packages}, Prioridade: {coleta.priority.value}, "
+                                        f"Status: {coleta.status.value}"
+                                    )
                         case "3":
-                            input_data = input("Digite o Nome do Cliente:  ")
-                            filtrar_coleta("name", input_data)
+                            name = input("Digite o Nome do Cliente:  ")
+                            filtered_coletas = filtrar_coleta("name", name)
+                            if not filtered_coletas:
+                                print(
+                                    "Nenhuma coleta encontrada para o cliente informado."
+                                )
+                            else:
+                                for coleta in filtered_coletas:
+                                    print(
+                                        f"ID: {coleta.id}, Cliente: {coleta.customer_name}, Endereço: {coleta.address}, "
+                                        f"Pacotes: {coleta.packages}, Prioridade: {coleta.priority.value}, "
+                                        f"Status: {coleta.status.value}"
+                                    )
                         case _:
                             print("Opção inválida. Tente novamente.")
                 except ValueError:
                     print("Oops!  Valor Invalido. Tente novamente...")
+                except FilterValueError as err:
+                    print(f"Oops! {err}")
 
             case "4":
                 # 4. Atualizar status da coleta
