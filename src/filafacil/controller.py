@@ -2,9 +2,11 @@ from .models import PriorityEnum, StatusEnum
 from .service import (
     FilterValueError,
     RegisterError,
+    WrongIdError,
     atualizar_status,
     cadastrar_coleta,
     filtrar_coleta,
+    get_coleta_by_id,
     listar_coletas,
     remover_coleta,
 )
@@ -169,9 +171,10 @@ def execute_menu():
                 # 4. Atualizar status da coleta
                 try:
                     status_id = int(input("Digite o Id da Coleta:  "))
+                    show_costumer = get_coleta_by_id(status_id)
 
                     new_status = input(
-                        "Digite o novo status (1. Pendente, 2. Em rota, 3. Coletado, 4. Cancelado):  "
+                        f"Digite o novo status de {show_costumer.customer_name}, id: {show_costumer.id} (1. Pendente, 2. Em rota, 3. Coletado, 4. Cancelado):  "
                     ).strip()
 
                     match new_status:
@@ -187,9 +190,16 @@ def execute_menu():
                             print("Opção inválida")
                             continue
 
-                    atualizar_status(status_id, new_status)
+                    updated_coleta = atualizar_status(status_id, new_status)
+                    print(
+                        f"Novo Status da coleta de {updated_coleta.customer_name}, "
+                        f"id: {updated_coleta.id} atualizado com sucesso! "
+                        f"Status: {updated_coleta.status.value} "
+                    )
                 except ValueError:
                     print("Oops!  Valor Invalido. Tente novamente...")
+                except WrongIdError as err:
+                    print(f"Oops! {err}")
 
             case "5":
                 # 5. Remover coleta

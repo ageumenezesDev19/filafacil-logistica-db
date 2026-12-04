@@ -1,10 +1,12 @@
 from .models import Coleta, PriorityEnum
 from .repository import (
+    find_coleta_by_id,
     get_coleta_by_name,
     get_coleta_by_priority,
     get_coleta_by_status,
     get_coletas,
     save_coleta,
+    update_coleta_status,
 )
 
 
@@ -13,6 +15,10 @@ class RegisterError(Exception):
 
 
 class FilterValueError(Exception):
+    pass
+
+
+class WrongIdError(Exception):
     pass
 
 
@@ -72,8 +78,15 @@ def filtrar_coleta(filter_type: str, filter_value: str):
         raise ValueError("Invalid filter type")
 
 
-def atualizar_status():
-    print("Função atualizar_status() em breve")
+def get_coleta_by_id(coleta_id: int):
+    coleta_found = find_coleta_by_id(coleta_id)
+    if not coleta_found:
+        raise WrongIdError("Id digitado nao existe, tente novamente com um id válido.")
+    return coleta_found
+
+
+def atualizar_status(coleta_id: int, new_status: str):
+    return update_coleta_status(coleta_id, new_status)
 
 
 def remover_coleta():

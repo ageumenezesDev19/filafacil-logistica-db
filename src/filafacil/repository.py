@@ -48,3 +48,18 @@ def get_coleta_by_status(status: str) -> Coleta | None:
         )
         status = session.execute(coleta).scalars().all()
     return status
+
+
+def find_coleta_by_id(coleta_id: int) -> Coleta | None:
+    with SessionLocal() as session:
+        coleta = session.get(Coleta, coleta_id)
+    return coleta
+
+
+def update_coleta_status(coleta_id: int, new_status: str) -> Coleta | None:
+    with SessionLocal() as session:
+        coleta = session.get(Coleta, coleta_id)
+        if coleta:
+            coleta.status = new_status
+            session.commit()
+    return coleta
